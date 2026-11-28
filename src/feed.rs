@@ -624,7 +624,9 @@ fn initial() -> Rc<Catalog> {
 /// The page then keeps to the bundled copy and makes no request, so walkthroughs, store
 /// screenshots and tests see the same list on every run.
 fn driven() -> bool {
-    std::env::var_os("DAY_SCRIPT").is_some_and(|s| !s.is_empty())
+    // `day::env`, not `std::env`: a browser has no process environment, and `day launch` hands
+    // the page its values in the address.
+    day::env("DAY_SCRIPT").is_some_and(|s| !s.is_empty())
         || day_core::conformance::active().is_some()
 }
 

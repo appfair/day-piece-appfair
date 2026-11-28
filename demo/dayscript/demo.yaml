@@ -29,5 +29,6 @@ flow:
   - close_window: { window: day.preferences }
   # The acceptance tests in src/lib.rs: from the settings root, the card opens the page, and the
   # Donate row and an app's row ask for the donation page and the store page. While they run,
-  # Day records the addresses the app asks to open and opens none.
-  - run_tests: { filter: ["appfair-*"] }
+  # Day records the addresses the app asks to open and opens none. The limit covers the whole
+  # run; without one the step waits five seconds, which a slow runner or the browser outlasts.
+  - run_tests: { filter: ["appfair-*"], timeout_secs: 120 }

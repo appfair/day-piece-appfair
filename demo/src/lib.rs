@@ -88,10 +88,13 @@ const FLEET_READER: &str = if cfg!(target_os = "ios") {
 /// From the settings root, as a user arrives: the App Fair card opens the App Fair page, Donate
 /// asks for the donation page, and an app's row asks for its store page. While a test runs, Day
 /// records the addresses an app asks to open and opens none.
+///
+/// The settings are installed again for the test, which puts them at their root. The app's own
+/// keep the page they were left on, and the walkthrough leaves them on the App Fair page.
 #[day::test]
 fn appfair_card_opens_donate_and_store() -> Case {
     Case::new()
-        .page(day_piece_settings::page)
+        .page(|| settings().install().page())
         .shot("settings")
         .drive(|d: Drive| async move {
             d.assert_visible("prefs_group:appfair").await?;
