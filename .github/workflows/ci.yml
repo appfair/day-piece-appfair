@@ -40,3 +40,8 @@ jobs:
       # tests. A scripted run lists the apps bundled with the crate and makes no request, so the
       # page is the same on every run.
       scripts: dayscript/demo.yaml
+      # The largest iPhone the runner has, which is also what the apps capture on. The shared
+      # default is a plain `iPhone`. With Day 0.7.14 and older that name resolves to the iPhone
+      # Duo on a runner image that carries one, and those versions cannot capture a simulator
+      # with two displays, so the screenshot of the App Fair page failed there.
+      ios-devices: device=iPhone * Pro Max, orientation=portrait, slug=iphone
