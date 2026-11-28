@@ -1,0 +1,89 @@
+# Copyright © The Daybrite Project
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "day-piece-appfair"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MPL-2.0"
+description = "The App Fair settings group every App Fair Day app carries: about the project, a donation link, and the current list of App Fair apps"
+repository = "https://github.com/appfair/day-piece-appfair"
+readme = "README.md"
+build = "build.rs"
+include = ["/src", "/resource", "/build.rs", "/README.md", "/LICENSE"]
+
+# The group is composed from day-piece-settings rows, so this crate has no native code. The
+# backend features only forward to day-piece-settings: `day build` turns on
+# `<piece>/<backend>` for an app's direct dependencies, and day-piece-settings reaches some apps
+# through this crate alone.
+[features]
+appkit = ["day-piece-settings/appkit"]
+gtk = ["day-piece-settings/gtk"]
+qt = ["day-piece-settings/qt"]
+uikit = ["day-piece-settings/uikit"]
+material = ["day-piece-settings/material"]
+xaml = ["day-piece-settings/xaml"]
+winui = ["day-piece-settings/winui"]
+arkui = ["day-piece-settings/arkui"]
+dom = ["day-piece-settings/dom"]
+mock = ["day-piece-settings/mock"]
+
+[package.metadata.day]
+compat = "0.*"
+
+[package.metadata.day.piece]
+backends = ["appkit", "gtk", "qt", "uikit", "material", "xaml", "winui", "arkui", "dom", "mock"]
+# The App Fair mark and the bundled copy of the feed with its thumbnails. `day build` stages the
+# directory into every target's bundle as `day-piece-appfair/<file>`, and build.rs generates a
+# constant per file (`res::assets::day_piece_appfair::…`), which is how the code names them.
+assets = ["resource/assets/day-piece-appfair"]
+
+[dependencies]
+# The umbrella crate, which the generated resource constants name (`day::AssetName`). Every app
+# depends on it already.
+day = { package = "day-app", version = "0.*", default-features = false }
+day-piece-settings = { version = "0.*" }
+day-core = { version = "0.*" }
+day-reactive = { version = "0.*" }
+day-spec = { version = "0.*" }
+day-localization = { version = "0.*" }
+day-localization-ui = { version = "0.*" }
+# The app's cache directory and its id (day::storage).
+day-process = { version = "0.*" }
+# The feed and its thumbnails, through the platform's networking stack.
+day-part-http = { version = "0.*" }
+# The feed is one small JSON document, read as a `Value`. An app already compiles serde_json:
+# the `day-app` umbrella depends on day-script, which uses it. So this line adds no crate to an
+# app's build.
+serde_json = "1"
+log = "0.4"
+
+[build-dependencies]
+day-build = { version = "0.*" }
+
+# Lint policy: Clippy's `pedantic` group, and CI treats every warning as an error. This table
+# matches the one in `day`.
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Every `unsafe` block states why it is sound in a `// SAFETY:` comment.
+undocumented_unsafe_blocks = "warn"
+# UI code converts between float layout units and integer indices and pixel counts, and `as`
+# is the only operator for float-to-integer.
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+# Function length and short or similar names are style limits a UI tree does not fit.
+many_single_char_names = "allow"
+similar_names = "allow"
+too_many_lines = "allow"
+# Option structs mirror native toolkit flags, which are booleans.
+fn_params_excessive_bools = "allow"
+struct_excessive_bools = "allow"
+# `use day::prelude::*` is how Day code imports the piece vocabulary.
+wildcard_imports = "allow"
+# Asks for `#[must_use]` on nearly every function that returns a value.
+must_use_candidate = "allow"
+
+[workspace]

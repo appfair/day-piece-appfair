@@ -1,0 +1,33 @@
+# The demo's walkthrough (https://daybrite.dev/docs/how-to/dayscript) and the module's on-device
+# test. A scripted run lists the apps bundled with the crate and makes no request, so every run
+# shows the same page:
+#
+#     day launch -t ios-uikit --script dayscript/demo.yaml
+flow:
+  - wait_for: { id: demo_title }
+  - assert_text: { id: demo_title, text: "App Fair Module Demo" }
+  - screenshot: home
+  # Settings, the way a user arrives.
+  - tap: { id: open_settings }
+  # A phone lists the App Fair card on the settings root, under the About header. Tapping it
+  # opens the page.
+  - tap: { id: "prefs_group:appfair", only_on: [uikit, material, arkui, dom] }
+  # A desktop Preferences window opens on General. The App Fair page reads its list when it is
+  # selected, so the list is not there before.
+  - assert_missing: { id: "appfair_app:Fleet-Reader", only_on: [appkit, gtk, qt, winui] }
+  - navigate: { route: settings/appfair, only_on: [appkit, gtk, qt, winui] }
+  # The App Fair page: about the project, the donation link, the other App Fair apps.
+  - wait_for: { id: appfair_donate }
+  # The GTK and Qt Preferences windows give a note row no element of its own.
+  - assert_visible: { id: appfair_mission, skip_on: [gtk, qt] }
+  - assert_visible: { id: appfair_website }
+  - assert_visible: { id: "appfair_app:Fleet-Reader" }
+  - assert_visible: { id: appfair_all_apps }
+  # Settings is a separate window on the desktops, and the app's window on a phone.
+  - screenshot: appfair
+  - screenshot: { name: appfair-window, window: day.preferences, only_on: [appkit, gtk, qt, winui] }
+  - close_window: { window: day.preferences }
+  # The acceptance tests in src/lib.rs: from the settings root, the card opens the page, and the
+  # Donate row and an app's row ask for the donation page and the store page. While they run,
+  # Day records the addresses the app asks to open and opens none.
+  - run_tests: { filter: ["appfair-*"] }

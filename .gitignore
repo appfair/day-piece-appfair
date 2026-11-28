@@ -1,0 +1,11 @@
+/target/
+/build/
+/demo/target/
+/demo/build/
+/demo/.day/
+/.cargo/
+/demo/.cargo/
+/Cargo.lock
+/demo/Cargo.lock
+.DS_Store
+**/__pycache__/

@@ -1,0 +1,115 @@
+{
+ "schema": 1,
+ "generated": "2026-11-27T19:03:36Z",
+ "apps": [
+  {
+   "token": "Fleet-Reader",
+   "locale": "en",
+   "name": {
+    "en": "Fleet Reader"
+   },
+   "summary": {
+    "en": "RSS, Atom, and JSON feeds"
+   },
+   "icon": "https://appfair.net/api/v1/icons/Fleet-Reader-1785e71e2bc3c812.png",
+   "page": "https://appfair.net/en/apps/Fleet-Reader/",
+   "ios": {
+    "id": "org.appfair.app.FleetReader",
+    "store": "https://apps.apple.com/app/id6832401867"
+   },
+   "android": {
+    "id": "org.appfair.app.FleetReader",
+    "store": "https://play.google.com/store/apps/details?id=org.appfair.app.FleetReader"
+   }
+  },
+  {
+   "token": "Games-Fair",
+   "locale": "en",
+   "name": {
+    "ar": "Games Fair",
+    "de": "Games Fair",
+    "en": "Games Fair",
+    "es": "Games Fair",
+    "fr": "Games Fair",
+    "hi": "Games Fair",
+    "id": "Games Fair",
+    "it": "Games Fair",
+    "ja": "Games Fair",
+    "ko": "Games Fair",
+    "pt-BR": "Games Fair",
+    "ru": "Games Fair",
+    "zh-CN": "Games Fair"
+   },
+   "summary": {
+    "ar": "ألعاب كلاسيكية بلا إعلانات",
+    "de": "Klassische Spiele ohne Werbung",
+    "en": "Classic Puzzle & Arcade Games",
+    "es": "Juegos clásicos sin anuncios",
+    "fr": "Jeux classiques, sans pub",
+    "hi": "बिना विज्ञापन के क्लासिक गेम",
+    "id": "Gim klasik tanpa iklan",
+    "it": "Classici senza pubblicità",
+    "ja": "広告なしの定番ゲーム集",
+    "ko": "광고 없는 클래식 게임",
+    "pt-BR": "Jogos clássicos sem anúncios",
+    "ru": "Классические игры без рекламы",
+    "zh-CN": "无广告的经典游戏"
+   },
+   "icon": "https://appfair.net/api/v1/icons/Games-Fair-1c2b3cc9e9784d55.png",
+   "page": "https://appfair.net/en/apps/Games-Fair/",
+   "ios": {
+    "id": "org.appfair.app.Faire-Games",
+    "store": "https://apps.apple.com/app/id6761661340"
+   },
+   "android": {
+    "id": "org.appfair.app.Faire_Games",
+    "store": "https://play.google.com/store/apps/details?id=org.appfair.app.Faire_Games"
+   }
+  },
+  {
+   "token": "Stanza-Redux",
+   "locale": "en",
+   "name": {
+    "ar": "Stanza Redux",
+    "de": "Stanza Redux",
+    "en": "Stanza Redux",
+    "es": "Stanza Redux",
+    "fr": "Stanza Redux",
+    "hi": "Stanza Redux",
+    "id": "Stanza Redux",
+    "it": "Stanza Redux",
+    "ja": "Stanza Redux",
+    "ko": "Stanza Redux",
+    "pt-BR": "Stanza Redux",
+    "ru": "Stanza Redux",
+    "zh-CN": "Stanza Redux"
+   },
+   "summary": {
+    "ar": "قارئ EPUB وفهارس OPDS",
+    "de": "EPUB-Reader mit OPDS-Katalogen",
+    "en": "EPUB reader & OPDS library",
+    "es": "Lector EPUB y catálogos OPDS",
+    "fr": "Livres EPUB et catalogues OPDS",
+    "hi": "EPUB रीडर और OPDS पुस्तकालय",
+    "id": "Pembaca EPUB dan katalog OPDS",
+    "it": "Lettore EPUB e cataloghi OPDS",
+    "ja": "EPUBリーダーとOPDSライブラリ",
+    "ko": "EPUB 리더와 OPDS 보관함",
+    "pt-BR": "Leitor EPUB e catálogos OPDS",
+    "ru": "EPUB и каталоги OPDS",
+    "zh-CN": "EPUB阅读器与OPDS书库"
+   },
+   "icon": "https://appfair.net/api/v1/icons/Stanza-Redux-3969be49bb429b61.png",
+   "page": "https://appfair.net/en/apps/Stanza-Redux/",
+   "ios": {
+    "id": "org.appfair.app.Stanza-Redux",
+    "store": "https://apps.apple.com/app/id1639831676"
+   },
+   "android": {
+    "id": "org.appfair.app.Stanza_Redux",
+    "store": "https://play.google.com/store/apps/details?id=org.appfair.app.Stanza_Redux"
+   }
+  }
+ ],
+ "announcements": []
+}
