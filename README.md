@@ -81,7 +81,7 @@ let enabled = FeatureGate::IndependentDistribution.is_enabled();
 
 Use the same policy for the visible control and any route or action that opens the feature.
 Call `is_enabled()` on the Day UI thread, inside a reactive closure for controls that should
-update after launch. Debug builds enable every policy. `OutsideAppStore` and `OutsideGooglePlay`
+update after launch. Debug builds enable every policy by default. `OutsideAppStore` and `OutsideGooglePlay`
 apply to one platform each. `IndependentDistribution` combines them. Other platforms allow all three.
 
 * On iOS and iPadOS, the feature starts hidden. The system can enable it by confirming an
@@ -94,7 +94,12 @@ apply to one platform each. `IndependentDistribution` combines them. Other platf
   Android versions before API 30 report only the installer of record. Android can lose or
   change installer attribution, so use this check for feature presentation only.
 
-`Distribution::current()` returns the reported channel even in a debug build.
+For store screenshots, pass `--env APPFAIR_STORE_SCREENSHOTS=1` to a separate
+`day launch` of your screenshot walkthrough. In that debug process, iOS evaluates each
+gate for the App Store and Android evaluates it for Google Play. Launch the gameplay
+walkthroughs normally to exercise every feature. Release builds use the installation source.
+
+`Distribution::current()` returns the reported channel even during a screenshot launch.
 
 ## The feed
 

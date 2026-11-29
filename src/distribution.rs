@@ -4,7 +4,7 @@
 //! Distribution checks for optional app features. Call on the Day UI thread.
 
 /// The channels that may offer a feature in a release build. Restrictions apply only on
-/// their respective platforms. Debug builds always enable channel-restricted features.
+/// their respective platforms. Debug builds enable every gate by default.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum FeatureGate {
     #[default]
@@ -20,7 +20,22 @@ pub enum FeatureGate {
 impl FeatureGate {
     /// Reads the current installation's channel. A Day view or effect that reads this
     /// on iOS updates when the asynchronous marketplace check finishes.
+    /// A mobile debug launch with `APPFAIR_STORE_SCREENSHOTS=1` evaluates the gate for
+    /// the platform's store, so a simulator or sideload can capture its listing.
     pub fn is_enabled(self) -> bool {
+        #[cfg(all(debug_assertions, any(target_os = "ios", target_os = "android")))]
+        {
+            static STORE_SCREENSHOTS: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| {
+                day::env("APPFAIR_STORE_SCREENSHOTS").as_deref() == Some("1")
+            });
+            if *STORE_SCREENSHOTS {
+                return self.allows(if cfg!(target_os = "ios") {
+                    Distribution::IosStandardOrUnknown
+                } else {
+                    Distribution::GooglePlay
+                });
+            }
+        }
         self == Self::Everywhere || cfg!(debug_assertions) || self.allows(Distribution::current())
     }
 
