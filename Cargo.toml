@@ -1,23 +1,24 @@
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 [package]
 name = "day-piece-appfair"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.100"
-license = "MPL-2.0"
+license = "GPL-2.0-or-later"
 description = "The App Fair settings group every App Fair Day app carries: about the project, a donation link, and the current list of App Fair apps"
 repository = "https://github.com/appfair/day-piece-appfair"
 readme = "README.md"
 build = "build.rs"
-include = ["/src", "/resource", "/build.rs", "/README.md", "/LICENSE"]
+include = ["/src", "/platform", "/resource", "/build.rs", "/README.md", "/LICENSE"]
 
-# The group is composed from day-piece-settings rows, so this crate has no native code. The
+# The settings group is composed from day-piece-settings rows. The
 # backend features only forward to day-piece-settings: `day build` turns on
 # `<piece>/<backend>` for an app's direct dependencies, and day-piece-settings reaches some apps
 # through this crate alone.
 [features]
+distribution = ["dep:day-platform-android"]
 appkit = ["day-piece-settings/appkit"]
 gtk = ["day-piece-settings/gtk"]
 qt = ["day-piece-settings/qt"]
@@ -38,6 +39,15 @@ backends = ["appkit", "gtk", "qt", "uikit", "material", "xaml", "winui", "arkui"
 # directory into every target's bundle as `day-piece-appfair/<file>`, and build.rs generates a
 # constant per file (`res::assets::day_piece_appfair::…`), which is how the code names them.
 assets = ["resource/assets/day-piece-appfair"]
+
+[package.metadata.day.ios]
+swift = ["platform/ios"]
+
+[package.metadata.day.android]
+java = ["platform/android/AppFairDistribution.java"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+day-platform-android = { version = "0.*", optional = true }
 
 [dependencies]
 # The umbrella crate, which the generated resource constants name (`day::AssetName`). Every app

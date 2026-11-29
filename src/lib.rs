@@ -1,5 +1,5 @@
 // Copyright © The Daybrite Project
-// SPDX-License-Identifier: MPL-2.0
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 //! day-piece-appfair: the App Fair group every App Fair Day app carries in its settings.
 //!
@@ -38,6 +38,8 @@ use day_piece_settings::{Group, Provider, Row, Section, rows};
 use day_reactive::{Scope, Signal};
 use day_spec::Lifecycle;
 
+#[cfg(feature = "distribution")]
+pub mod distribution;
 mod feed;
 
 pub use feed::FEED_URL;

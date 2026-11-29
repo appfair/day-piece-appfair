@@ -1,5 +1,5 @@
 // Copyright © The Daybrite Project
-// SPDX-License-Identifier: MPL-2.0
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 //! The App Fair client feed (`https://appfair.net/api/v1/apps.json`): its model, the three
 //! places a copy comes from, and the refresh the page asks for when it opens.

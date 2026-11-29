@@ -2,7 +2,7 @@
 name = "day-piece-appfair-demo"
 version.workspace = true
 edition = "2024"
-license = "MPL-2.0"
+license = "GPL-2.0-or-later"
 publish = false
 
 [features]
@@ -27,7 +27,7 @@ name = "dayapp"
 [dependencies]
 day = { package = "day-app", version = "0.*" }
 day-piece-settings = { version = "0.*" }
-day-piece-appfair = { version = "0.*", path = ".." }
+day-piece-appfair = { version = "0.*", path = "..", features = ["distribution"] }
 
 [build-dependencies]
 day-build = { version = "0.*" }

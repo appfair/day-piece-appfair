@@ -1,6 +1,6 @@
 <!--
 Copyright © The Daybrite Project
-SPDX-License-Identifier: MPL-2.0
+SPDX-License-Identifier: GPL-2.0-or-later
 -->
 
 # day-piece-appfair
@@ -64,6 +64,37 @@ an app that also offers Donate in a menu or on one of its screens.
 foreground, and background moments (`Moment`, `session()`). This release counts them and does
 nothing else: it shows nothing and makes no request when the app starts. A later release can act
 on those moments, for example with a news sheet, and every app gets that with a dependency update.
+
+## Channel-specific features
+
+Enable the `distribution` feature in apps that vary their catalog by installation source.
+
+```toml
+day-piece-appfair = { version = "0.*", features = ["distribution"] }
+```
+
+```rust
+use day_piece_appfair::distribution::FeatureGate;
+
+let enabled = FeatureGate::IndependentDistribution.is_enabled();
+```
+
+Use the same policy for the visible control and any route or action that opens the feature.
+Call `is_enabled()` on the Day UI thread, inside a reactive closure for controls that should
+update after launch. Debug builds enable every policy. `OutsideAppStore` and `OutsideGooglePlay`
+apply to one platform each. `IndependentDistribution` combines them. Other platforms allow all three.
+
+* On iOS and iPadOS, the feature starts hidden. The system can enable it by confirming an
+  alternative marketplace installation through `AppDistributor.current`. The Swift bridge
+  weak-links MarketplaceKit. Older systems, TestFlight, App Store installations and failed
+  lookups keep the feature hidden.
+* On Android, an install initiated by Google Play or with Google Play as its installer of
+  record keeps the feature hidden. A third-party installer or a successful lookup with no
+  installer of record (common for adb sideloads) enables it. Lookup errors keep it hidden.
+  Android versions before API 30 report only the installer of record. Android can lose or
+  change installer attribution, so use this check for feature presentation only.
+
+`Distribution::current()` returns the reported channel even in a debug build.
 
 ## The feed
 
@@ -132,4 +163,5 @@ scripts/snapshot.py
 
 ## License
 
-[MPL-2.0](LICENSE). App Fair apps are GPL-2.0-or-later, and can link this crate.
+[GPL-2.0-or-later](LICENSE): the GNU General Public License, version 2 or, at your option, any
+later version. Every App Fair app carries the same license.

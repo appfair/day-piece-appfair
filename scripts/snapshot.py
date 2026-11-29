@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Copyright © The Daybrite Project
-# SPDX-License-Identifier: MPL-2.0
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Refresh the feed copy bundled with the crate (resource/assets/day-piece-appfair/).
 
 The page lists this copy before its first download and whenever the device is offline, so a

@@ -1,5 +1,5 @@
 // Copyright © The Daybrite Project
-// SPDX-License-Identifier: MPL-2.0
+// SPDX-License-Identifier: GPL-2.0-or-later
 
 //! App Fair Module Demo: an app whose only content is its settings, which carry the App Fair
 //! group from `day-piece-appfair`. Driven by `dayscript/demo.yaml`.
