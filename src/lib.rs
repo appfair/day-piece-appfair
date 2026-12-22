@@ -38,6 +38,13 @@ use day_piece_settings::{Group, Provider, Row, Section, rows};
 use day_reactive::{Scope, Signal};
 use day_spec::Lifecycle;
 
+mod piece_art {
+    pub mod vectors {
+        use day_spec::VectorName;
+        include!(concat!(env!("OUT_DIR"), "/day_vectors.rs"));
+    }
+}
+
 #[cfg(feature = "distribution")]
 pub mod distribution;
 mod feed;
@@ -116,7 +123,7 @@ fn mark() -> Option<Arc<Vec<u8>>> {
 fn group() -> Group {
     let mut group = Group::new(GROUP_ID, res::str::title())
         .subtitle(res::str::subtitle())
-        .icon(day_spec::Symbol::Star)
+        .icon(crate::piece_art::vectors::star.symbol())
         .featured();
     if let Some(mark) = mark() {
         group = group.image(mark);

@@ -34,6 +34,7 @@ mock = ["day-piece-settings/mock"]
 compat = "0.*"
 
 [package.metadata.day.piece]
+vectors = true
 backends = ["appkit", "gtk", "qt", "uikit", "material", "xaml", "winui", "arkui", "dom", "mock"]
 # The App Fair mark and the bundled copy of the feed with its thumbnails. `day build` stages the
 # directory into every target's bundle as `day-piece-appfair/<file>`, and build.rs generates a

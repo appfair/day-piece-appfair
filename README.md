@@ -133,7 +133,7 @@ entry shows on the platforms it names, between its `from` and `until` dates.
 
 ## Size
 
-The crate adds its code and the 13 catalogs to the binary, and a 1.3 KB mark and the bundled
+The crate adds its code and the 13 catalogs to the binary, and a 120×120 mark and the bundled
 feed copy (about 20 KB for three apps) to the app's bundle. It reads the feed with `serde_json`,
 which every Day app already compiles, and it fetches through
 [`day-part-http`](https://daybrite.dev/docs/reference/http), which uses the platform's
@@ -167,6 +167,9 @@ scripts/snapshot.py
 ```
 
 ## License
+
+The bundled `mark.png` derives from the [App Fair icon](https://appfair.org/assets/icons/appfair-icon.svg).
+Artwork © The App Fair Project, CC-BY-SA-4.0.
 
 [GPL-2.0-or-later](LICENSE): the GNU General Public License, version 2 or, at your option, any
 later version. Every App Fair app carries the same license.

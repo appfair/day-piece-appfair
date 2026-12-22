@@ -1,10 +1,11 @@
 // Copyright © The Daybrite Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-//! Two generated files:
+//! Generated files:
 //!
 //! - `day_locales.rs`: the group's private Fluent catalog (`resource/locales/<lang>/app.ftl`),
 //!   which `day_localization_ui::locales!()` turns into `res::str::<key>()`.
+//! - `day_vectors.rs`: package-qualified vector names for the settings icons.
 //! - `day_resources.rs`: a constant per file under `resource/assets/day-piece-appfair/`, the
 //!   App Fair mark and the bundled copy of the feed with one thumbnail per app.
 //!   `scripts/snapshot.py` refreshes the feed copy. `day build` stages the directory into the
@@ -14,6 +15,7 @@
 use std::path::PathBuf;
 
 fn main() {
+    day_build::generate_piece_vectors().expect("generate vector accessors");
     day_build::generate_locales().expect("day-build: private locales");
     resources().expect("day-build: resource constants");
 }
@@ -24,6 +26,7 @@ fn resources() -> Result<(), String> {
     let root = PathBuf::from(env("CARGO_MANIFEST_DIR")?);
     let mut plan = day_build::plan_resources(&root)?;
     plan.strings.clear();
+    plan.vectors.clear();
     plan.locales.clear();
     println!("cargo:rerun-if-changed=resource/assets");
     println!("cargo:rerun-if-changed=resource/assets/day-piece-appfair");
